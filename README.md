@@ -1,1 +1,1 @@
-# fclub-tg.github.io
+[Click Here](https://fclub-tg.github.io/) to use
