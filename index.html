@@ -1,1 +1,67 @@
-Test
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151412">
+    <title>Fairness checker · FightClub</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="viewer/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="viewer/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="viewer/style.css">
+    <script defer src="utils.js"></script>
+    <script defer src="arena.js"></script>
+    <script defer src="crash.js"></script>
+    <script defer src="limbo.js"></script>
+    <script defer src="plinko.js"></script>
+    <script defer src="upgrade.js"></script>
+    <script defer src="rush.js"></script>
+    <script defer src="keno.js"></script>
+    <script defer src="blackjack.js"></script>
+    <script defer src="viewer/blackjack.js"></script>
+    <script defer src="viewer/keno.js"></script>
+    <script defer src="viewer/geometry.js"></script>
+    <script defer src="viewer/arena.js"></script>
+    <script defer src="viewer/proofs.js"></script>
+    <script defer src="viewer/checks.js"></script>
+    <script defer src="viewer/app.js"></script>
+</head>
+<body>
+    <header><div class="wrap bar">
+        <a class="brand" href="#" aria-label="FightClub fairness checker">
+            <img src="viewer/assets/favicon.png" width="32" height="32" alt="">
+            FightClub <span>Fairness</span>
+        </a>
+        <a class="nav" id="source-code" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-3 18"/></svg>
+            View source
+        </a>
+    </div></header>
+    <main class="wrap">
+        <section class="hero" id="checker" aria-labelledby="title">
+            <h1 id="title">Check a game result<span>.</span></h1>
+            <p>Replay a round using its server seed and TON block.</p>
+            <form id="lookup">
+                <label class="sr" for="game-id">Game ID</label>
+                <div class="input"><span aria-hidden="true">#</span><input id="game-id" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter game ID"></div>
+                <button id="check">Check <span aria-hidden="true">→</span></button>
+            </form>
+            <div id="status" role="status" aria-live="polite"></div>
+        </section>
+        <section id="report" hidden aria-labelledby="result-title"></section>
+        <section id="method" aria-labelledby="method-title">
+            <h2 id="method-title">How fairness works</h2>
+            <div class="cards">
+                <article class="ton-intro">
+                    <h3 class="verified">TON provides randomness outside FightClub’s control</h3><p>The TON network generates a public random seed for each block. We combine that seed with our server seed to calculate the round’s result. Anyone can look up the block and check the value we used.</p></article>
+                <article>
+                    <h3 class="verified">Save the hash before playing</h3><p>The server shares a fingerprint of its secret seed before you fund the game. Save that hash. Changing the seed would change its fingerprint, so you can check the revealed seed against your own copy later.</p></article>
+                <article>
+                    <h3 class="verified">Keep the TON block ID</h3><p>In singleplayer, your play request specifies the block to use. In multiplayer, the server selects a block according to the round’s timing rule. Save the block ID so you can look up its public random seed independently.</p></article>
+                <article>
+                    <h3 class="verified">Replay the same round</h3><p>The same seeds, settings and player choices produce the same result. After play, compare your saved details and the game’s displayed outcome with the replay. The game’s odds and payout rules still apply.</p></article>
+            </div>
+            <p class="settings-note">In the game app settings, you can choose to always show the server seed hash and the current TON block ID.</p>
+        </section>
+    </main>
+</body>
+</html>
